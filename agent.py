@@ -179,9 +179,11 @@ def lead_check(leads: pd.DataFrame, ai: AI) -> tuple[pd.DataFrame, pd.DataFrame]
     ai_names: dict[str, bool] = {}
     if ai.enabled:
         res = ai.ask(prompts.LEAD_NAMES_PROMPT.replace("{items}", json.dumps(names, ensure_ascii=False)), "lead_names")
-        if res:
-            for r in res.get("names", []):
-                ai_names[str(r.get("name"))] = bool(r.get("is_junk_name"))
+        if isinstance(res, list):
+            res = {"junk_names": res}
+        if res is not None and isinstance(res.get("junk_names"), list):
+            junk = {str(n) for n in res["junk_names"]}
+            ai_names = {n: n in junk for n in names}
     # --- AI: enquiries (unique course+message combos)
     combos = leads[["Course Interested", "Message"]].drop_duplicates().reset_index(drop=True)
     combos["id"] = combos.index
@@ -189,6 +191,8 @@ def lead_check(leads: pd.DataFrame, ai: AI) -> tuple[pd.DataFrame, pd.DataFrame]
     if ai.enabled:
         items = [{"id": int(r.id), "course": r["Course Interested"], "message": r.Message} for _, r in combos.iterrows()]
         res = ai.ask(prompts.LEAD_ENQUIRY_PROMPT.replace("{items}", json.dumps(items, ensure_ascii=False)), "lead_enquiries")
+        if isinstance(res, list):
+            res = {"items": res}
         if res:
             for r in res.get("items", []):
                 try:
@@ -413,6 +417,8 @@ def bid_check(m: pd.DataFrame, notes: list[str], ai: AI) -> list[dict]:
         cols = [c for c in m.columns]
         res = ai.ask(prompts.BID_PROMPT.replace("{metrics}", m[cols].to_json(orient="records", force_ascii=False))
                      .replace("{notes}", "\n".join("- " + n for n in notes)), "bid_check")
+        if isinstance(res, list):
+            res = {"suggestions": res}
         if res and res.get("suggestions"):
             sugs = res["suggestions"]
             for s in sugs:

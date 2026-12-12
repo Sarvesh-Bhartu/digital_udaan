@@ -9,9 +9,9 @@
 - **Guardrails worked.** None of the 4 suggestions was within the 5% limit, so every one went to the Change Log as *Pending human approval*. The 13 alerts were raised once each. A second run raised 0 new alerts.
 
 ## What I would change
-- **Do not pause Performance Max. Cut it to ₹2,000/day instead.** PMax is the worst campaign: 37 of 114 CRM leads were valid (32.5%), CPVL was ₹1,544, and it triggered 9 of the 13 alerts. But we are already 3.3 leads/day short of the goal, and pausing it removes another ~2.6 valid leads/day. Cutting the budget keeps some of that volume while we fix lead quality.
-- **The Brand budget increase is too big.** The agent proposed ₹1,500 → ₹3,000 (+100%). Brand loses 34.6% impression share to budget, so it can only absorb roughly +55% more spend (impression share 60.9% + 34.6% lost to budget), about ₹2,300/day. Brand searches are limited, so the rest would go unspent.
-- **Keep the total budget the same.** The agent's plan adds +₹1,500 to Brand and −₹4,000 for the PMax pause. That cuts total daily budget from ₹13,500 to ₹11,000 and leaves money unused, even though the prompt asked it to keep the total.
+- **The Brand budget increase is too big (₹1,500 → ₹3,000, +100%).** Brand spends ~₹1,488/day at 60.9% impression share and loses 34.6% to budget. Even at full share (~95%) it can only spend about ₹2,330/day, because Brand searches are limited. That leaves ~₹670/day of the ₹1,500 it took from PMax unspent. I would set Brand to ₹2,300 and put the rest into MBA Admissions.
+- **Cut Performance Max a bit further (agent: ₹4,000 → ₹2,500; me: ₹2,000).** The direction is right: 37 of 114 CRM leads were valid (32.5%), CPVL was ₹1,544 (₹1,633 in the last 7 days), and PMax triggered 9 of the 13 alerts. I would still keep it running, because we are already 3.3 valid leads/day short of the goal.
+- **The agent's suggestions change between runs.** On an earlier run it suggested pausing PMax outright (−2.6 valid leads/day), which would also have dropped the total budget to ₹11,000/day. That is why every budget change and pause goes to a human. I would add a code check that rejects any plan that changes the ₹13,500 total.
 
 ## What it missed
 - **Tracking outage on 26 Nov.** All 3 Google campaigns logged 0 conversions (387 clicks), yet the CRM got 14 valid leads from them that day. Smart bidding (tCPA, Maximize Conversions) learned from that zero day. The agent raised the alerts but did not make "fix tracking" an action.

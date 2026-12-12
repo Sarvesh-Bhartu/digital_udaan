@@ -4,7 +4,7 @@ LEAD_NAMES_PROMPT = """You are a CRM data-quality checker for an Indian MBA coll
 For each NAME below decide if it is a test or gibberish entry (e.g. "test", "asdf", "xyz", "qwerty", "aaa",
 "abc abc", "Test Lead"). A real Indian first name on its own (e.g. "Rahul", "Aditi") is NOT gibberish.
 
-Return ONLY JSON: {"names": [{"name": "<exact input>", "is_junk_name": true|false}]}
+Return ONLY JSON listing just the junk names, copied exactly: {"junk_names": ["<exact input>", ...]}
 
 NAMES:
 {items}
