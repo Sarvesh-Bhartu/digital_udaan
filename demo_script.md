@@ -8,7 +8,7 @@ The agent run takes about **70 seconds**. You talk over the code while it runs, 
 
 ### A1. Upload the Google Sheet FIRST
 The run in the video overwrites `output/Nova_Institute_Report.xlsx`, and Gemini's bid wording can change from run to run.
-Upload the current file now, so your submitted Sheet matches your review. (Steps: see "Submission" at the bottom.)
+Upload the current file now, so your submitted Sheet matches your review. (Steps: see PART C at the end.)
 
 ### A2. Set up VS Code
 1. Open VS Code with the folder `digital_udaan_assignment`.
@@ -16,11 +16,7 @@ Upload the current file now, so your submitted Sheet matches your review. (Steps
 3. Open these tabs, in this order: `README.md`, `prompts.py`, `agent.py`.
 4. Open the terminal: menu **Terminal → New Terminal** (or `` Ctrl+` ``). It opens PowerShell in the project folder.
 5. Make the font bigger so it's readable on video: press `Ctrl+=` two or three times.
-6. Clear the alert memory so the alerts show as "new" in the video. Type this in the terminal and press Enter:
-   ```powershell
-   Remove-Item -Recurse -Force state
-   ```
-   (If it says the path doesn't exist, that's fine.)
+6. Clear the alert memory so the alerts show as "new" in the video. Type `Remove-Item -Recurse -Force state` in the terminal and press Enter. (If it says the path doesn't exist, that's fine.)
 7. Type `cls` and press Enter to clear the terminal.
 
 ### A3. Set up the browser
@@ -71,7 +67,8 @@ py agent.py
 4. `Ctrl+F` → type `def daily_alerts` → Enter.
    > **Say:** "Alerts are checked per campaign per day: clicks but zero leads, cost per valid lead over 1,200 rupees, or spend
    > over 120% of budget. Each alert is stored in a state file, so it's raised only once, and only for days that have ended."
-5. > **Say:** "There's also a self-check. Every AI label is compared with a rule engine, and disagreements are listed for review.
+5. Stay on `agent.py`.
+   > **Say:** "There's also a self-check. Every AI label is compared with a rule engine, and disagreements are listed for review.
    > And if there's no API key, everything falls back to rules, so it never breaks."
 
 ### 1:25 – 1:35 | Show the result (click the terminal; scroll up a little if needed)
@@ -120,3 +117,18 @@ Put the repo outputs back to the submitted version (the video run overwrote them
 ```powershell
 git checkout -- output
 ```
+
+---
+
+## PART C – Submission (Google Form)
+
+1. **Google Sheet link.** Go to drive.google.com and click **New → File upload**. Choose `output\Nova_Institute_Report.xlsx`.
+   Double-click the uploaded file, then **File → Save as Google Sheets**. Open the **Daily** tab and check the chart is there.
+   If it isn't, select **A1:C15**, then **Insert → Chart → Chart type: Combo chart**.
+   Then **Share → General access → "Anyone with the link" → Viewer → Copy link**.
+2. **Agent link.** `https://github.com/Sarvesh-Bhartu/digital_udaan`
+3. **One-page review.** Upload `review.pdf` to Drive. Right-click it, choose **Share → "Anyone with the link" → Viewer → Copy link**.
+4. **Demo video.** Upload the .mp4 from `Videos\Screen Recordings` to Drive and share it the same way.
+5. **PPC campaign plan.** Leave blank (you're applying for AI Automation only).
+6. **Role:** choose **AI Automation intern**. Fill in the CV link, marks and the declaration, and upload the signed consent form PDF (max 1 MB).
+7. **Before you submit:** open every link in an **incognito window** to confirm it opens without signing in.
