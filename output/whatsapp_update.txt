@@ -1,0 +1,6 @@
+Hi Nova Institute team! 👋 For 16-29 Nov, we generated 21.7 valid leads/day at ₹543/valid lead (Goal: 25/day at <=₹800).
+Best: Google Search – Brand at ₹204/valid lead | Worst: Google Performance Max at ₹1544/valid lead.
+Key issue: Performance Max platform leads are mostly junk/duplicates in CRM, MBA Admissions volume fell after CPA cut, and Google reported 0 conversions on 26 Nov due to a tracking issue.
+Awaiting your approval, we propose the following campaign changes:
+• Google Search – Brand: Increase daily budget from ₹1,500 to ₹3,000 | Google Search – MBA Admissions: Revert Target CPA from ₹400 back to ₹600.
+• Google Performance Max: Pause campaign | Meta Lead Form: Refresh ad creatives and expand audience targeting. 👍
